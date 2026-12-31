@@ -58,13 +58,25 @@ footer{padding:28px 0;color:#aa9abb;border-top:1px solid #ffffff15;font-size:13p
  const title=document.getElementById('modalTitle');
  const task=document.getElementById('modalTask');
  const work=document.getElementById('modalWork');
- const result=document.getElementById('modalResult');\n const gallery=document.getElementById('modalGallery');
- if(!modal||!title||!task||!work||!result)return;
+ const result=document.getElementById('modalResult');
+ const gallery=document.getElementById('modalGallery');
+ if(!modal||!title||!task||!work||!result||!gallery)return;
  function openCard(card){
   title.textContent=card.querySelector('h3')?.textContent||'Проект';
   task.textContent=card.dataset.task||card.querySelector('p')?.textContent||'Описание задачи.';
   work.textContent=card.dataset.work||'Подготовлен дизайн-макет в рамках проекта.';
-  result.textContent=card.dataset.result||'Работа представлена в портфолио Elmira Design.';\n gallery.innerHTML='';gallery.classList.toggle('show',card.dataset.gallery==='true');\n if(card.dataset.gallery==='true'){['13','14','15','16','17'].forEach((n,index)=>{const img=document.createElement('img');img.src='images/portfolio-'+n+'.webp';img.alt=['Обложка карточки товара','Преимущества органайзера','Размеры органайзера','Применение органайзера','Комплектация органайзера'][index];img.loading='lazy';gallery.appendChild(img);});}
+  result.textContent=card.dataset.result||'Работа представлена в портфолио Elmira Design.';
+  gallery.replaceChildren();
+  gallery.classList.toggle('show',card.dataset.gallery==='true');
+  if(card.dataset.gallery==='true'){
+   ['13','14','15','16','17'].forEach((n,index)=>{
+    const img=document.createElement('img');
+    img.src='images/portfolio-'+n+'.webp';
+    img.alt=['Обложка карточки товара','Преимущества органайзера','Размеры органайзера','Применение органайзера','Комплектация органайзера'][index];
+    img.loading='eager';
+    gallery.appendChild(img);
+   });
+  }
   modal.classList.add('open');
   modal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
