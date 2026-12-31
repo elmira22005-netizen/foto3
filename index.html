@@ -51,7 +51,13 @@ footer{padding:28px 0;color:#aa9abb;border-top:1px solid #ffffff15;font-size:13p
 </div></div></section>
 <section class="section" id="about"><div class="wrap"><div class="aboutbox"><div><h2>Elmira Design</h2><p>Помогаю бизнесу и экспертам представить свои услуги и продукты через понятный, современный и запоминающийся визуал. В работе уделяю внимание композиции, цвету, читаемости и задачам проекта.</p><p>Работаю дистанционно, обсуждение и согласование — в переписке.</p></div><div><h3>Мои инструменты и направления</h3><div class="pillrow"><span class="pill">Figma</span><span class="pill">Canva</span><span class="pill">Веб-дизайн</span><span class="pill">Инфографика</span><span class="pill">Баннеры</span><span class="pill">Презентации</span><span class="pill">Карточки товаров</span></div></div></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="contact"><h2>Есть задача для дизайна?</h2><p>Напишите мне — обсудим ваш проект и подберём подходящий формат оформления.</p><a class="btn" href="https://t.me/ELMIRA0805" target="_blank" rel="noopener">Написать в Telegram</a></div></div></section>
-</main><div class="modal" id="workModal" aria-hidden="true"><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" type="button" aria-label="Закрыть">×</button><h3 id="modalTitle"></h3><div class="modal-section"><strong>Задача</strong><p id="modalTask"></p></div><div class="modal-section"><strong>Что сделано</strong><p id="modalWork"></p></div><div class="modal-section"><strong>Итог</strong><p id="modalResult"></p></div><div class="gallery" id="modalGallery"></div><div class="modal-hint">Нажмите вне окна или ×, чтобы закрыть</div></div></div><footer><div class="wrap">© 2026 Elmira Design. Портфолио и демонстрационные концепции.</div></footer>
+</main><div class="modal" id="workModal" aria-hidden="true"><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" type="button" aria-label="Закрыть">×</button><h3 id="modalTitle"></h3><div class="modal-section"><strong>Задача</strong><p id="modalTask"></p></div><div class="modal-section"><strong>Что сделано</strong><p id="modalWork"></p></div><div class="modal-section"><strong>Итог</strong><p id="modalResult"></p></div><div class="gallery" id="modalGallery">
+<img src="images/portfolio-13.webp" alt="Обложка карточки товара">
+<img src="images/portfolio-14.webp" alt="Преимущества органайзера">
+<img src="images/portfolio-15.webp" alt="Размеры органайзера">
+<img src="images/portfolio-16.webp" alt="Применение органайзера">
+<img src="images/portfolio-17.webp" alt="Комплектация органайзера">
+</div><div class="modal-hint">Нажмите вне окна или ×, чтобы закрыть</div></div></div><footer><div class="wrap">© 2026 Elmira Design. Портфолио и демонстрационные концепции.</div></footer>
 <script>
 (function(){
  const modal=document.getElementById('workModal');
@@ -66,17 +72,7 @@ footer{padding:28px 0;color:#aa9abb;border-top:1px solid #ffffff15;font-size:13p
   task.textContent=card.dataset.task||card.querySelector('p')?.textContent||'Описание задачи.';
   work.textContent=card.dataset.work||'Подготовлен дизайн-макет в рамках проекта.';
   result.textContent=card.dataset.result||'Работа представлена в портфолио Elmira Design.';
-  gallery.replaceChildren();
   gallery.classList.toggle('show',card.dataset.gallery==='true');
-  if(card.dataset.gallery==='true'){
-   ['13','14','15','16','17'].forEach((n,index)=>{
-    const img=document.createElement('img');
-    img.src='images/portfolio-'+n+'.webp';
-    img.alt=['Обложка карточки товара','Преимущества органайзера','Размеры органайзера','Применение органайзера','Комплектация органайзера'][index];
-    img.loading='eager';
-    gallery.appendChild(img);
-   });
-  }
   modal.classList.add('open');
   modal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
